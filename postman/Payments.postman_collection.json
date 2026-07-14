@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "a99ecde1-a876-4ec1-99b0-124bd7582bb1",
+    "name": "Payments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47825316",
+    "_collection_link": "https://go.postman.co/collection/47825316-a99ecde1-a876-4ec1-99b0-124bd7582bb1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "RegisterUser",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"puli\",\r\n  \"accountNumber\": \"363154151228\",\r\n  \"amount\": 1564644,\r\n  \"accTyp\": \"Salary\",\r\n  \"mobileNumber\": \"799888895\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/pay/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "pay",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "FetchBalance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/pay/current-balance/7997867216",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "pay",
+            "current-balance",
+            "7997867216"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transaction",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"mobileNumber\": \"7997867216\",\r\n  \"transactionType\": \"credit\",\r\n  \"amount\": 5000\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/pay/credit-debit",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "pay",
+            "credit-debit"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

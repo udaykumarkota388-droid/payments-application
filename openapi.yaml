@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: Payments API
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /transaction:
+    post:
+      summary: Perform a transaction (credit/debit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobileNumber:
+                  type: string
+                  example: "9876543210"
+                transactionType:
+                  type: string
+                  enum: [credit, debit]
+                  example: "credit"
+                amount:
+                  type: number
+                  format: double
+                  example: 1500.75
+      responses:
+        '200':
+          description: Transaction successful
+        '400':
+          description: Invalid request
+        '500':
+          description: Server error

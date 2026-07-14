@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: demo
+
+  openapi: 3.0.0
+  info:
+    title: Payments API
+    version: 1.0.0
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/testdb;AUTO_SERVER=TRUE
+    username: sa
+    password: uday
+
+  h2:
+    console:
+      enabled: true       # must be 'enabled', not 'enable'
+      path: /h2-console   # optional, sets endpoint path
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+
